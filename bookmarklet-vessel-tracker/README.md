@@ -19,6 +19,7 @@ Generate tracking links for vessels across multiple maritime platforms using IMO
 - **BalticShipping**: Maritime database and tracking
 - **VesselTracker**: Ship positions and vessel data
 - **ShipVault**: Vessel information repository
+- **Global Fishing Watch**: AIS-based vessel search and activity map (IMO, MMSI, or name)
 
 
 ## 🚀 Installation
@@ -152,6 +153,7 @@ function linksForIMO(imo) {
 | VesselTracker | ✅ | ❌ | ❌ | Detailed vessel information |
 | ShipVault | ✅ | ❌ | ❌ | Vessel specifications |
 | MarineVesselTraffic | ❌ | ✅ | ❌ | MMSI-focused tracking |
+| Global Fishing Watch | ✅ | ✅ | ✅ | AIS activity map, fishing-vessel intel |
 
 ---
 

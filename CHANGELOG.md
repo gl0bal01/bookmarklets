@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-07-16
+- Vessel Tracker (v1.3.0) — added Global Fishing Watch as a search provider across IMO, MMSI, and vessel-name lookups (`globalfishingwatch.org/map/vessel-search?qry=`).
+
 ## 2026-06-09
 - Added Page Metadata Extractor bookmarklet (v1.0.0) — dumps SEO, Open Graph, Twitter Card, Dublin Core, parsed JSON-LD, link rels, icons, and third-party script hosts into a readable report with JSON copy/download. 100% client-side.
 - Added Domain TLD Scanner bookmarklet (v1.0.0) — resolves a base name across ~300 TLDs via public DoH to flag registered domains, with recheck links. First tool to make external (DNS) calls; documented as an exception to the no-external-calls design.
