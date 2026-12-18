@@ -94,6 +94,11 @@ It also includes a powerful report generation system that transforms your invest
 - **crt.sh**: Certificate transparency log searches
 - **CertSpotter API**: Certificate monitoring and subdomain discovery
 - **Wayback Machine**: Historical website content and changes
+- **Wayback CDX API**: Raw capture index: every archived URL of the domain (`collapse=urlkey`) and its first capture date
+- **RDAP (rdap.org)**: Current registry record. After a lapse and re-registration it shows the *new* creation date, so cross-check with a history service
+- **who.is History**: Free summary with first registration date and first registrar, and flags lapses/re-registrations (full records are paid)
+- **WhoisFreaks History**: Free view of the oldest WHOIS record (create date); later records need sign-in
+- **SecurityTrails WHOIS History**: Full historical WHOIS (account required)
 - **ViewDNS**: IP history, WHOIS, and reverse IP lookups
 - **Shodan**: Internet-connected device and service discovery
 - **Robtex**: DNS and IP address analysis
