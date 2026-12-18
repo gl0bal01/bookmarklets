@@ -89,16 +89,8 @@ jobs:
             sed -i "/preferred-citation:/,/^[^ ]/ { s/^  doi:.*/  doi: \"$DOI\"/; s/^  version:.*/  version: \"$VERSION\"/; s/^  date-released:.*/  date-released: \"$DATE\"/; }" CITATION.cff
           fi
 
-      - name: Update README.md DOI badges
-        run: |
-          DOI="${{ steps.zenodo-doi.outputs.doi }}"
-          
-          # Update Zenodo DOI badge (common formats)
-          sed -i "s|https://zenodo.org/badge/DOI/[^)]*|https://zenodo.org/badge/DOI/$DOI|g" README.md
-          sed -i "s|https://doi.org/[0-9.]*/zenodo\.[0-9]*|https://doi.org/$DOI|g" README.md
-          
-          # Update any other DOI references in README
-          sed -i "s|10\.5281/zenodo\.[0-9]*|${DOI#https://doi.org/}|g" README.md
+      # README keeps the concept DOI (zenodo.15722541), which always resolves to the
+      # latest version; only CITATION.cff carries the per-version DOI.
 
       - name: Update package files (if they exist)
         run: |
@@ -133,15 +125,15 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           
-          # Add all changed files
-          git add CITATION.cff README.md package.json pyproject.toml setup.py 2>/dev/null || true
+          # Stage every tracked file the steps above modified. Listing paths
+          # instead failed: git add aborts on a missing path and stages nothing.
+          git add -u
           
           # Only commit if there are changes
           if ! git diff --cached --quiet; then
             git commit -m "Update DOI and version info for ${{ github.event.release.tag_name }}
 
             - Updated CITATION.cff with new version, date, and DOI
-            - Updated README.md DOI badges
             - Updated package version files
             - DOI: ${{ steps.zenodo-doi.outputs.doi }}"
             git push origin "HEAD:${{ github.event.repository.default_branch }}"
